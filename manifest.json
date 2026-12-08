@@ -1,0 +1,26 @@
+{
+  "name": "Conversa Ao Vivo - IBRTEC",
+  "short_name": "Conversa Ao Vivo",
+  "description": "Transcrição de fala em tempo real e lista de compromissos para acessibilidade - IBRTEC.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#EFEAE2",
+  "theme_color": "#075E54",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instalar Conversa Ao Vivo</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="/icone-512.png" />
+  <meta name="theme-color" content="#0b5d4b" />
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: #f3f1e8;
+      color: #1f2933;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .app-icon {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      box-shadow: 0 6px 16px rgba(11, 93, 75, 0.25);
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      color: #0b5d4b;
+    }
+    p.sub {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      color: #4b5563;
+      line-height: 1.45;
+    }
+    .ibrtec-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8faf9;
+      border: 1px solid #dce7e4;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 20px;
+    }
+    .ibrtec-logo {
+      max-height: 40px;
+      width: auto;
+      max-width: 180px;
+      object-fit: contain;
+      display: block;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+    .btn-install {
+      background: #0b5d4b;
+      color: #ffffff;
+    }
+    .btn-open {
+      background: #e6f2ef;
+      color: #0b5d4b;
+    }
+    .alert-whatsapp {
+      display: none;
+      background: #fff3cd;
+      border: 1px solid #ffe69c;
+      color: #664d03;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .steps-box {
+      text-align: left;
+      background: #f8faf9;
+      border: 1px solid #dce7e4;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .steps-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #0b5d4b;
+    }
+    .steps-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .steps-box li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="/icone-512.png" alt="Ícone Conversa Ao Vivo" class="app-icon" />
+    <h1>Conversa Ao Vivo</h1>
+    <p class="sub">Instale o aplicativo na tela inicial do seu celular para abrir com um toque.</p>
+
+    <div class="ibrtec-badge" id="ibrtecBadge">
+      <img src="/logo-ibrtec.png" alt="Logo IBRTEC" class="ibrtec-logo" onerror="document.getElementById('ibrtecBadge').style.display='none';" />
+    </div>
+
+    <div id="inAppWarning" class="alert-whatsapp">
+      <strong>Atenção:</strong> Você abriu este link dentro do WhatsApp ou Instagram. Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior e escolha <strong>Abrir no Chrome</strong> ou <strong>Abrir no Safari</strong> para instalar.
+    </div>
+
+    <button id="btnInstall" class="btn btn-install" style="display:none;">
+      📲 INSTALAR APLICATIVO AGORA
+    </button>
+
+    <a href="/index.html" class="btn btn-open">
+      ▶️ Abrir Conversa Ao Vivo
+    </a>
+
+    <div class="steps-box" id="androidSteps">
+      <h2>📱 Como instalar no Android (Chrome):</h2>
+      <ol>
+        <li>Toque no botão verde <strong>Instalar Aplicativo Agora</strong> acima (se aparecer).</li>
+        <li>Ou toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do Chrome.</li>
+        <li>Selecione <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong> e confirme.</li>
+      </ol>
+    </div>
+
+    <div class="steps-box" id="iosSteps">
+      <h2>🍎 Como instalar no iPhone (Safari):</h2>
+      <ol>
+        <li>Abra este link no navegador <strong>Safari</strong>.</li>
+        <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).</li>
+        <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js');
+    }
+
+    // Detecta navegador interno (WhatsApp, Instagram, Facebook)
+    const ua = navigator.userAgent || '';
+    if (/WhatsApp|FBAN|FBAV|Instagram/i.test(ua)) {
+      document.getElementById('inAppWarning').style.display = 'block';
+    }
+
+    // Captura evento nativo de instalação PWA no Android/Chrome
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btnInstall');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.style.display = 'block';
+    });
+
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        btnInstall.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
