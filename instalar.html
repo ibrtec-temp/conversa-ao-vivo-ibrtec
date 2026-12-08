@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Instalar Conversa Ao Vivo</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/icone-192.png" />
-  <link rel="apple-touch-icon" sizes="512x512" href="/icone-512.png" />
+  <title>Instalar Conversa Ao Vivo - IBRTEC</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icone-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./icone-512.png" />
   <meta name="theme-color" content="#0b5d4b" />
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -33,6 +33,7 @@
       border-radius: 24px;
       box-shadow: 0 6px 16px rgba(11, 93, 75, 0.25);
       margin-bottom: 16px;
+      object-fit: cover;
     }
     h1 {
       margin: 0 0 8px;
@@ -114,16 +115,24 @@
       padding-left: 20px;
     }
     .steps-box li { margin-bottom: 6px; }
+    .institutional-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 0.82rem;
+      color: #6b7280;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
   <div class="card">
-    <img src="/icone-512.png" alt="Ícone Conversa Ao Vivo" class="app-icon" />
+    <img src="./icone-512.png" alt="Ícone Conversa Ao Vivo" class="app-icon" />
     <h1>Conversa Ao Vivo</h1>
-    <p class="sub">Instale o aplicativo na tela inicial do seu celular para abrir com um toque.</p>
+    <p class="sub">Legenda de conversa em tempo real e lista de compromissos com marcação ✓ na tela inicial do celular.</p>
 
     <div class="ibrtec-badge" id="ibrtecBadge">
-      <img src="/logo-ibrtec.png" alt="Logo IBRTEC" class="ibrtec-logo" onerror="document.getElementById('ibrtecBadge').style.display='none';" />
+      <img src="./logo-ibrtec.png" alt="Logo IBRTEC" class="ibrtec-logo" onerror="document.getElementById('ibrtecBadge').style.display='none';" />
     </div>
 
     <div id="inAppWarning" class="alert-whatsapp">
@@ -134,7 +143,7 @@
       📲 INSTALAR APLICATIVO AGORA
     </button>
 
-    <a href="/index.html" class="btn btn-open">
+    <a href="./index.html" class="btn btn-open">
       ▶️ Abrir Conversa Ao Vivo
     </a>
 
@@ -152,23 +161,26 @@
       <ol>
         <li>Abra este link no navegador <strong>Safari</strong>.</li>
         <li>Toque no ícone de <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).</li>
-        <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>
+        <li>Role para baixo e toque em <strong>Adicionar à Tela de Início</strong> e confirme em <strong>Adicionar</strong>.</li>
       </ol>
+    </div>
+
+    <div class="institutional-footer">
+      <strong>IBRTEC – Instituto Brasil de Tecnologia e Inovação</strong><br />
+      Aplicação gratuita de apoio à acessibilidade comunicacional. O microfone só é ativado mediante seu toque e a transcrição é processada pelo navegador, sem armazenamento de áudio pelo aplicativo.
     </div>
   </div>
 
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js');
+      navigator.serviceWorker.register('./service-worker.js');
     }
 
-    // Detecta navegador interno (WhatsApp, Instagram, Facebook)
     const ua = navigator.userAgent || '';
     if (/WhatsApp|FBAN|FBAV|Instagram/i.test(ua)) {
       document.getElementById('inAppWarning').style.display = 'block';
     }
 
-    // Captura evento nativo de instalação PWA no Android/Chrome
     let deferredPrompt;
     const btnInstall = document.getElementById('btnInstall');
 
